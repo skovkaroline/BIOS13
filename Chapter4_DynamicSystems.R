@@ -176,13 +176,63 @@ legend("topright",
        pch = c(NA, 16))
 
 #### Exercise 4: Solving logistic equation numerically ####
+# 1. Define the model parameters
+r0 <- 1
+K <- 100
+n0 <- 10
 
+# 2. Define the time parameters
+t_start <- 0
+t_end <- 10
+dt <- 0.1
 
+# 3. Calculate the number of time steps 
+steps <- (t_end - t_start) / dt
+  # determines how many iterations are needed
 
+# 4. Create vectors to store the results
+time <- numeric(steps + 1)
 
+n <- numeric(steps + 1)
 
+# 5. Set initial conditions
+time[1] <- t_start
+n[1] <- n0
 
+# 6. Implement Euler's method using a for loop
+for(i in 1:steps) {
+  growth <- r0 * n[i] * (1 - n[i] / K)
+    # calculates the growth rate at current size
+  
+  delta_n <- growth * dt
+    # calculates the change in population size during this time step
+  
+  n[i + 1] <- n[i] + delta_n
+    # update population size
+  
+  time[i + 1] <- time[i] + dt
+    # update time by adding one time step
 
+}
+
+# 7. Calculate solution for comparison
+n_exact <- K / (1 + (K / n0 - 1) * exp(-r0 * time))
+
+# 8. Plot both solutions
+plot(time, n_exact,
+     type = "l",
+     col = "blue",
+     xlab = "Time",
+     ylab = "Population size (n)",
+     main = "Euler's method vs. analytical solution")
+points(time, n,
+       col = "red")
+legend("bottomright",
+       legend = c("Analytical solution",
+                  "Euler's method"),
+       col = c("blue", "red"),
+       lty = c(1, NA),
+       pch = c(NA, 16))
 
 
 
